@@ -40,6 +40,11 @@ jobs:
           fi
           echo "Kein Blindtext gefunden."
 
+      - name: Seite einpacken          # erst nach allen Prüfungen
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+
   veroeffentlichen:
     name: Veröffentlichen
     needs: pruefen                  # läuft nur, wenn "Prüfen" grün ist
@@ -48,17 +53,6 @@ jobs:
       name: github-pages
       url: ${{ steps.seite.outputs.page_url }}
     steps:
-      - name: Code holen
-        uses: actions/checkout@v7
-
-      - name: Seite einpacken
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: .
-          name: github-pages-${{ github.run_attempt }}
-
       - name: Auf GitHub Pages veröffentlichen
         id: seite
         uses: actions/deploy-pages@v5
-        with:
-          artifact_name: github-pages-${{ github.run_attempt }}
